@@ -64,21 +64,21 @@ system.abilities.[abbreviation].value
 > </details>
 
 
-#### Overriding an Ability Value
+#### Overriding an Ability Score
 E.g. an Item or potion that sets an ability score to a set value while in use
 
 | Attribute Key | Change Mode | Effect Value |
 | -------- | -------- | -------- |
 | `system.abilities.[abbreviation].value`     | Override     | `[number]`     |
 
-#### Upgrading an Ability Value
+#### Upgrading an Ability Score
 E.g. an Item or potion that sets an ability score to a set value, if the value does not already exceed that value, such as the Gauntlets of Ogre Power
 
 | Attribute Key | Change Mode | Effect Value |
 | -------- | -------- | -------- |
 | `system.abilities.[abbreviation].value`     | Upgrade     | `[number]`     |
 
-#### Bonus to a Specific Ability Save
+#### Bonus to a Specific Saving Throw
 
 | Attribute Key | Change Mode | Effect Value |
 | -------- | -------- | -------- |
@@ -99,13 +99,19 @@ E.g. an Item or potion that sets an ability score to a set value, if the value d
 | `system.bonuses.abilities.skill`     | Add     | `+[number/formula]`     |
 
 
-#### Bonus to All Ability Saves
+#### Bonus to All Saving Throws
 
 E.g. Paladin Aura of Protection
 
 | Attribute Key | Change Mode | Effect Value |
 | -------- | -------- | -------- |
 | `system.bonuses.abilities.save`     | Add     | `+[number/formula]`     |
+
+#### Bonus to Initiative
+
+| Attribute Key | Change Mode | Effect Value |
+| -------- | -------- | -------- |
+| `system.attributes.init.bonus`     | Add     | `+[number/formula]`     |
 
 ---
 
@@ -161,14 +167,6 @@ system.skills.[abbreviation].bonuses.check
 | -------- | -------- | -------- |
 | `system.bonuses.abilities.skill`     | Add     | `+[number/formula]`     |
 
-#### Bonus to Initiative
-
-Initiative is not quite a skill but behaves similarly.
-
-| Attribute Key | Change Mode | Effect Value |
-| -------- | -------- | -------- |
-| `system.attributes.init.bonus`     | Add     | `+[number/formula]`     |
-
 ---
 
 ### Movement
@@ -221,7 +219,7 @@ system.attributes.ac.bonus
 
 #### Add a Bonus to AC
 
-E.g. An Item or Spell which adds to the Actor's current AC to something for the duration.
+E.g. An Item or Spell which adds something to the Actor's current AC for the duration.
 
 | Attribute Key | Change Mode | Effect Value |
 | -------- | -------- | -------- |
@@ -440,3 +438,40 @@ E.g. An Item or Spell which increases the number of die in a Dice Scale Value (e
 | Attribute Key | Change Mode | Effect Value |
 | -------- | -------- | -------- |
 | `system.scale.rogue.sneak-attack.number`     | Add     | `+[number]`     |
+
+---
+
+### Hit Points
+
+```
+system.attributes.hp.value
+                     max
+                     temp
+                     tempmax
+                     bonuses.level
+                             overall
+```
+
+> [!warning]
+> **Never** alter the `value`, `max`, or `temp` attributes with an active effect, as this **will** cause issues.
+
+#### Temporary Bonus to the Maximum HP
+E.g. An Item or Spell which temporarily increases a character's Max HP (e.g. Aid).
+
+| Attribute Key | Change Mode | Effect Value |
+| -------- | -------- | -------- |
+| `system.attributes.hp.tempmax`     | Add     | `+[number]`     |
+
+#### Bonus to the Maximum HP
+E.g. An Item or Feature which increases a character's Max HP.
+
+| Attribute Key | Change Mode | Effect Value |
+| -------- | -------- | -------- |
+| `system.attributes.hp.bonuses.overall`     | Add     | `+[number/formula]`     |
+
+#### Bonus HP for each Character Level
+E.g. An effect that provides a bonus to the HP a character gains for each Level they acquire (e.g. Tough).
+
+| Attribute Key | Change Mode | Effect Value |
+| -------- | -------- | -------- |
+| `system.attributes.hp.bonuses.level`     | Add     | `+[number/formula]`     |
